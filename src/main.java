@@ -73,23 +73,23 @@ public class main {
 
         Arrays.sort(neighbors, Comparator.comparingDouble(n -> n.distance));
 
-        System.out.println("Точка: " + Arrays.toString(query));
-        System.out.println("Все расстояния:");
+        System.out.println("Point: " + Arrays.toString(query));
+        System.out.println("All distances:");
         for (Neighbor n : neighbors) {
-            System.out.printf("Класс %s, точка %s, расстояние = %.4f%n",
+            System.out.printf("Class %s, dot %s, distance = %.4f%n",
                     n.point.label, Arrays.toString(n.point.coords), n.distance);
         }
 
         Map<String, Integer> votes = new HashMap<>();
-        System.out.println("\n" + k + " ближайших соседей:");
+        System.out.println("\n" + k + " Closest neighbours:");
         for (int i = 0; i < k; i++) {
             Neighbor n = neighbors[i];
-            System.out.printf("%d) Класс %s, точка %s, расстояние = %.4f%n",
+            System.out.printf("%d) Class %s, Point %s, distance = %.4f%n",
                     i + 1, n.point.label, Arrays.toString(n.point.coords), n.distance);
             votes.put(n.point.label, votes.getOrDefault(n.point.label, 0) + 1);
         }
 
-        System.out.println("\nГолоса:");
+        System.out.println("\nVotes:");
         for (Map.Entry<String, Integer> entry : votes.entrySet()) {
             System.out.println(entry.getKey() + " -> " + entry.getValue());
         }
@@ -109,11 +109,11 @@ public class main {
         }
 
         if (countMax > 1) {
-            System.out.println("\nНичья между классами.");
-            System.out.println("Можно применить tie-break: выбрать класс ближайшего соседа.");
-            System.out.println("Тогда ответ: " + neighbors[0].point.label);
+            System.out.println("\nClass-Draw.");
+            System.out.println("We can use tie-break: Choosing closest neighbor.");
+            System.out.println("Answer: " + neighbors[0].point.label);
         } else {
-            System.out.println("\nИтоговый класс: " + bestLabel);
+            System.out.println("\nFin class: " + bestLabel);
         }
 
         System.out.println("--------------------------------------------------");
